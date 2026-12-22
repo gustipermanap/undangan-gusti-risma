@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Gusti Permana Putra &amp; Risma Yulianthi</title>
+    <link rel="icon" type="image/jpeg" href="/assets/couple.jpg">
+    <link rel="apple-touch-icon" href="/assets/couple.jpg">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF6F0',
+                        creamDark: '#F2EAE0',
+                        gold: '#B6924E',
+                        goldLight: '#D4B678',
+                        sage: '#7A8C74',
+                        sageLight: '#E8ECE6',
+                        wood: '#5C4033',
+                        charcoal: '#2C2A29'
+                    },
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom background pattern for warm watercolor texture feel */
+        body {
+            background-color: #FAF6F0;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(122, 140, 116, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(182, 146, 78, 0.09) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(242, 234, 224, 0.6) 0%, transparent 100%);
+            color: #2C2A29;
+            overflow-x: hidden;
+        }
+
+        /* Lock scroll while cover is open */
+        body.no-scroll {
+            overflow: hidden;
+            height: 100dvh;
+        }
+
+        /* Ornamental double border card */
+        .ornament-frame {
+            position: relative;
+            border: 1px solid rgba(182, 146, 78, 0.45);
+        }
+        .ornament-frame::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(122, 140, 116, 0.35);
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        /* Vinyl spin animation */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-vinyl {
+            animation: spin-slow 6s linear infinite;
+        }
+        .paused {
+            animation-play-state: paused;
+        }
+
+        /* Reveal on scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Cover transition */
+        #cover-overlay {
+            transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+        }
+        #cover-overlay.opened {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4B678;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="no-scroll font-sans antialiased selection:bg-gold/20 selection:text-wood">
+
+    <!-- ==================== COVER / HERO OVERLAY ==================== -->
+    <section id="cover-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-cream px-4 py-6 sm:py-8 overflow-y-auto">
+        <!-- Decorative Corner Florals (SVG) -->
+        <svg class="absolute -top-6 -left-6 w-40 h-40 sm:w-64 sm:h-64 text-sage/30 pointer-events-none" viewBox="0 0 200 200" fill="none">
+            <path d="M10,10 Q60,20 80,80 Q40,60 10,10Z" fill="currentColor" opacity="0.6"/>
+            <path d="M30,5 Q100,15 120,60 Q70,40 30,5Z" fill="#B6924E" opacity="0.25"/>
+            <path d="M5,40 Q45,80 55,140 Q15,100 5,40Z" fill="currentColor" opacity="0.45"/>
+            <circle cx="85" cy="45" r="14" stroke="#B6924E" stroke-width="1" opacity="0.5"/>
+            <circle cx="48" cy="92" r="10" stroke="#B6924E" stroke-width="1" opacity="0.4"/>
+        </svg>
+        <svg class="absolute -bottom-6 -right-6 w-40 h-40 sm:w-64 sm:h-64 text-sage/30 pointer-events-none rotate-180" viewBox="0 0 200 200" fill="none">
+            <path d="M10,10 Q60,20 80,80 Q40,60 10,10Z" fill="currentColor" opacity="0.6"/>
+            <path d="M30,5 Q100,15 120,60 Q70,40 30,5Z" fill="#B6924E" opacity="0.25"/>
+            <path d="M5,40 Q45,80 55,140 Q15,100 5,40Z" fill="currentColor" opacity="0.45"/>
+            <circle cx="85" cy="45" r="14" stroke="#B6924E" stroke-width="1" opacity="0.5"/>
+        </svg>
+
+        <!-- Main Cover Card -->
+        <div class="ornament-frame w-full max-w-md bg-white/85 backdrop-blur-md rounded-3xl shadow-2xl px-5 py-8 sm:px-8 sm:py-11 text-center relative z-10 my-auto">
+            <p class="uppercase tracking-[0.28em] text-[10px] sm:text-[11px] font-medium text-sage mb-3">The Wedding Invitation</p>
+
+            <!-- Circle 2: Couple Illustration inside Gold Floral Circle -->
+            <div class="relative w-32 h-32 sm:w-40 sm:h-40 mx-auto mb-5">
+                <div class="w-full h-full rounded-full p-1 bg-gradient-to-tr from-gold via-goldLight to-sage shadow-lg">
+                    <div class="w-full h-full rounded-full overflow-hidden bg-cream flex items-center justify-center relative">
+                        <img
+                            src="/assets/couple.jpg"
+                            alt="Ilustrasi Gusti dan Risma"
+                            class="w-full h-full object-cover object-center rounded-full scale-105"
+                        />
+                    </div>
+                </div>
+            </div>
+
+            <h1 class="font-script text-4xl sm:text-6xl text-wood leading-tight">Gusti &amp; Risma</h1>
+            <p class="font-serif text-base sm:text-lg text-gold italic mt-1 mb-5">Sabtu, 14 Agustus 2027</p>
+
+            <div class="w-20 h-px bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mb-5"></div>
+
+            <p class="text-[11px] sm:text-xs text-charcoal/70 uppercase tracking-widest mb-1">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+            <div class="bg-creamDark/70 border border-gold/30 rounded-2xl py-2.5 px-4 my-3">
+                <p id="guest-name" class="font-serif text-lg sm:text-2xl font-semibold text-wood break-words">Tamu Undangan</p>
+            </div>
+            <p class="text-[11px] text-charcoal/60 italic mb-6">Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir di hari bahagia kami.</p>
+
+            <button id="open-invitation-btn" type="button" class="inline-flex items-center justify-center gap-2 bg-wood hover:bg-gold text-cream text-xs sm:text-sm font-medium tracking-wider uppercase px-7 sm:px-8 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                <span>Buka Undangan</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ==================== FLOATING VINYL MUSIC CONTROL ==================== -->
+    <!-- Hidden YouTube Player for "Cheek to Cheek" - Louis Armstrong & Ella Fitzgerald -->
+    <div id="yt-player-container" class="fixed bottom-0 right-0 w-px h-px opacity-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <div id="youtube-player"></div>
+    </div>
+
+    <button id="music-toggle" type="button" title="Cheek to Cheek - Play / Pause" aria-label="Putar atau hentikan lagu Cheek to Cheek" class="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 w-12 h-12 rounded-full bg-wood text-cream shadow-xl border-2 border-goldLight flex items-center justify-center transition-transform duration-300 hover:scale-105 cursor-pointer opacity-0 pointer-events-none">
+        <svg id="vinyl-icon" class="w-8 h-8 animate-spin-vinyl paused" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="20" fill="#2C2A29" stroke="#D4B678" stroke-width="1.5"/>
+            <circle cx="24" cy="24" r="15" stroke="#FAF6F0" stroke-opacity="0.2" stroke-width="1"/>
+            <circle cx="24" cy="24" r="10" stroke="#FAF6F0" stroke-opacity="0.2" stroke-width="1"/>
+            <circle cx="24" cy="24" r="6" fill="#B6924E"/>
+            <circle cx="24" cy="24" r="2" fill="#2C2A29"/>
+        </svg>
+    </button>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-wood text-cream px-5 py-2.5 rounded-full shadow-xl border border-goldLight/60 text-xs sm:text-sm font-medium opacity-0 pointer-events-none transition-all duration-300 -translate-y-4 max-w-[90vw] text-center">
+        Teks berhasil disalin!
+    </div>
+
+    <!-- ==================== MAIN INVITATION CONTENT ==================== -->
+    <main class="w-full max-w-lg sm:max-w-xl md:max-w-2xl mx-auto bg-cream shadow-2xl min-h-screen relative overflow-hidden border-x border-gold/20">
+
+        <!-- 1. HERO SECTION -->
+        <header id="home" class="relative px-5 sm:px-8 pt-14 sm:pt-16 pb-12 sm:pb-14 text-center overflow-hidden">
+            <!-- Top Floral Garland SVG -->
+            <svg class="absolute top-0 left-0 w-full h-24 text-sage/35 pointer-events-none" viewBox="0 0 400 100" fill="none" preserveAspectRatio="none">
+                <path d="M0,0 Q100,60 200,20 Q300,60 400,0" stroke="currentColor" stroke-width="2" opacity="0.5"/>
+                <circle cx="60" cy="30" r="8" fill="#B6924E" opacity="0.25"/>
+                <circle cx="340" cy="30" r="8" fill="#B6924E" opacity="0.25"/>
+                <circle cx="200" cy="20" r="6" fill="#7A8C74" opacity="0.4"/>
+            </svg>
+
+            <p class="uppercase tracking-[0.25em] text-[10px] sm:text-[11px] font-medium text-sage mb-3">We Are Getting Married</p>
+            <h1 class="font-script text-5xl sm:text-6xl md:text-7xl text-wood leading-none mb-2">Gusti &amp; Risma</h1>
+            <p class="font-serif text-lg sm:text-xl italic text-gold mb-8">Sabtu, 14 Agustus 2027</p>
+
+            <!-- Circle 1: Couple Illustration Circle -->
+            <div class="w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 mx-auto mb-8 p-1.5 rounded-full border border-gold/60 bg-white/80 shadow-xl relative">
+                <div class="w-full h-full rounded-full overflow-hidden border border-sage/30 bg-cream">
+                    <img
+                        src="/assets/couple.jpg"
+                        alt="Ilustrasi Gusti dan Risma"
+                        class="w-full h-full object-cover object-center rounded-full scale-105"
+                    />
+                </div>
+            </div>
+
+            <!-- Quote -->
+            <blockquote class="font-serif italic text-sm sm:text-base text-charcoal/80 leading-relaxed max-w-md mx-auto">
+                "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya..."
+            </blockquote>
+            <p class="text-xs font-semibold text-gold uppercase tracking-widest mt-3">— QS. Ar-Rum: 21</p>
+        </header>
+
+        <!-- Divider -->
+        <div class="flex items-center justify-center gap-3 px-8 my-2 opacity-60">
+            <span class="h-px flex-1 bg-gold/40"></span>
+            <svg class="w-5 h-5 text-gold" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+            </svg>
+            <span class="h-px flex-1 bg-gold/40"></span>
+        </div>
+
+        <!-- 2. PROFIL MEMPELAI -->
+        <section id="couple" class="px-5 sm:px-8 py-12 sm:py-14 text-center reveal">
+            <p class="uppercase tracking-[0.2em] text-[10px] sm:text-[11px] text-sage font-medium mb-2">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+            <h2 class="font-serif text-3xl text-wood font-semibold mb-3">Mempelai</h2>
+            <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed max-w-md mx-auto mb-10">
+                Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-4 md:gap-5">
+                <!-- Groom Card -->
+                <div class="bg-white/80 ornament-frame rounded-3xl p-6 shadow-sm h-full flex flex-col justify-center">
+                    <div class="w-24 h-24 mx-auto rounded-full bg-sageLight border-2 border-gold/50 flex items-center justify-center mb-4 shadow-inner">
+                        <span class="font-script text-4xl text-wood">G</span>
+                    </div>
+                    <h3 class="font-script text-3xl sm:text-4xl text-wood mb-1">Gusti Permana Putra</h3>
+                    <p class="text-xs uppercase tracking-widest text-gold font-semibold mb-2">Putra Tercinta Dari</p>
+                    <p class="text-sm text-charcoal/80 font-serif">Bapak Hendra Permana &amp; Ibu Dewi Ratna Sari</p>
+                    <p class="text-[11px] text-sage mt-2 italic">“Penggemar jazz, gitar hollow body &amp; baris kode.”</p>
+                </div>
+
+                <div class="font-script text-4xl sm:text-5xl text-gold my-1 md:my-0">&amp;</div>
+
+                <!-- Bride Card -->
+                <div class="bg-white/80 ornament-frame rounded-3xl p-6 shadow-sm h-full flex flex-col justify-center">
+                    <div class="w-24 h-24 mx-auto rounded-full bg-creamDark border-2 border-gold/50 flex items-center justify-center mb-4 shadow-inner">
+                        <span class="font-script text-4xl text-wood">R</span>
+                    </div>
+                    <h3 class="font-script text-3xl sm:text-4xl text-wood mb-1">Risma Yulianthi</h3>
+                    <p class="text-xs uppercase tracking-widest text-gold font-semibold mb-2">Putri Tercinta Dari</p>
+                    <p class="text-sm text-charcoal/80 font-serif">Bapak Agus Yulianto &amp; Ibu Sri Mulyani</p>
+                    <p class="text-[11px] text-sage mt-2 italic">“Pecinta buku, cerita hangat &amp; nada yang menenangkan.”</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. COUNTDOWN TIMER -->
+        <section class="px-5 sm:px-8 py-12 bg-sageLight/60 border-y border-sage/20 text-center reveal">
+            <p class="uppercase tracking-[0.2em] text-[10px] sm:text-[11px] text-sage font-medium mb-1">Menuju Hari Bahagia</p>
+            <h2 class="font-serif text-3xl text-wood font-semibold mb-6">Save The Date</h2>
+
+            <div class="grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto" id="countdown">
+                <div class="bg-white rounded-2xl p-2.5 sm:p-3.5 shadow-sm border border-gold/25">
+                    <span id="days" class="block font-serif text-2xl sm:text-3xl font-bold text-wood">00</span>
+                    <span class="text-[10px] uppercase tracking-wider text-sage">Hari</span>
+                </div>
+                <div class="bg-white rounded-2xl p-2.5 sm:p-3.5 shadow-sm border border-gold/25">
+                    <span id="hours" class="block font-serif text-2xl sm:text-3xl font-bold text-wood">00</span>
+                    <span class="text-[10px] uppercase tracking-wider text-sage">Jam</span>
+                </div>
+                <div class="bg-white rounded-2xl p-2.5 sm:p-3.5 shadow-sm border border-gold/25">
+                    <span id="minutes" class="block font-serif text-2xl sm:text-3xl font-bold text-wood">00</span>
+                    <span class="text-[10px] uppercase tracking-wider text-sage">Menit</span>
+                </div>
+                <div class="bg-white rounded-2xl p-2.5 sm:p-3.5 shadow-sm border border-gold/25">
+                    <span id="seconds" class="block font-serif text-2xl sm:text-3xl font-bold text-wood">00</span>
+                    <span class="text-[10px] uppercase tracking-wider text-sage">Detik</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. DETAIL ACARA -->
+        <section id="event" class="px-5 sm:px-8 py-12 sm:py-14 text-center reveal">
+            <p class="uppercase tracking-[0.2em] text-[10px] sm:text-[11px] text-sage font-medium mb-2">Rangkaian Acara</p>
+            <h2 class="font-serif text-3xl text-wood font-semibold mb-8">Akad &amp; Resepsi</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-7">
+                <!-- Akad Nikah -->
+                <div class="bg-white/90 ornament-frame rounded-3xl p-6 sm:p-7 shadow-sm">
+                    <div class="w-12 h-12 rounded-full bg-creamDark text-gold flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-wood mb-2">Akad Nikah</h3>
+                    <p class="text-sm font-medium text-gold mb-1">Sabtu, 14 Agustus 2027</p>
+                    <p class="text-sm text-charcoal/80 mb-3">Pukul 09.00 WIB – 10.30 WIB</p>
+                    <div class="w-12 h-px bg-gold/40 mx-auto my-3"></div>
+                    <p class="text-sm font-semibold text-wood">Gedung &amp; Taman Kuningan</p>
+                    <p class="text-xs text-charcoal/70 mt-1">Kuningan, Jawa Barat</p>
+                </div>
+
+                <!-- Resepsi -->
+                <div class="bg-white/90 ornament-frame rounded-3xl p-6 sm:p-7 shadow-sm">
+                    <div class="w-12 h-12 rounded-full bg-sageLight text-sage flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-wood mb-2">Resepsi Pernikahan</h3>
+                    <p class="text-sm font-medium text-gold mb-1">Sabtu, 14 Agustus 2027</p>
+                    <p class="text-sm text-charcoal/80 mb-3">Pukul 11.00 WIB – Selesai</p>
+                    <div class="w-12 h-px bg-gold/40 mx-auto my-3"></div>
+                    <p class="text-sm font-semibold text-wood">Gedung &amp; Taman Kuningan</p>
+                    <p class="text-xs text-charcoal/70 mt-1">Kuningan, Jawa Barat</p>
+                </div>
+            </div>
+
+            <a href="https://maps.google.com/?q=Kuningan+Jawa+Barat" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-sage hover:bg-wood text-white text-xs font-medium uppercase tracking-widest px-7 py-3.5 rounded-full shadow-md transition-all duration-300">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span>Buka Peta Kuningan</span>
+            </a>
+        </section>
+
+        <!-- 5. DOA & UNTAIAN KATA -->
+        <section id="story" class="px-5 sm:px-8 py-12 sm:py-14 bg-creamDark/55 border-y border-gold/20 reveal">
+            <div class="text-center mb-10">
+                <p class="uppercase tracking-[0.2em] text-[10px] sm:text-[11px] text-sage font-medium mb-2">Ayat Suci &amp; Puisi</p>
+                <h2 class="font-serif text-3xl text-wood font-semibold">Doa &amp; Untaian Kata</h2>
+            </div>
+
+            <!-- Ayat-Ayat Romantis -->
+            <div class="space-y-5 mb-10 max-w-lg mx-auto">
+                <!-- QS. Ar-Rum: 21 -->
+                <div class="bg-white/90 ornament-frame rounded-3xl p-5 sm:p-6 text-center shadow-sm">
+                    <p dir="rtl" class="font-arabic text-xl sm:text-[26px] text-wood leading-[2.2] mb-4">
+                        وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِقَوْمٍ يَتَفَكَّرُونَ
+                    </p>
+                    <p class="font-serif italic text-sm text-charcoal/85 leading-relaxed mb-3">
+                        “Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.”
+                    </p>
+                    <span class="inline-block text-[10px] font-semibold uppercase tracking-widest text-gold bg-creamDark px-3 py-1 rounded-full">QS. Ar-Rum: 21</span>
+                </div>
+
+                <!-- QS. Al-Baqarah: 187 -->
+                <div class="bg-white/90 ornament-frame rounded-3xl p-5 sm:p-6 text-center shadow-sm">
+                    <p dir="rtl" class="font-arabic text-xl sm:text-[26px] text-wood leading-[2.2] mb-3">
+                        هُنَّ لِبَاسٌ لَكُمْ وَأَنْتُمْ لِبَاسٌ لَهُنَّ
+                    </p>
+                    <p class="font-serif italic text-sm text-charcoal/85 leading-relaxed mb-3">
+                        “Mereka adalah pakaian bagimu, dan kamu adalah pakaian bagi mereka.”
+                    </p>
+                    <span class="inline-block text-[10px] font-semibold uppercase tracking-widest text-sage bg-sageLight px-3 py-1 rounded-full">QS. Al-Baqarah: 187</span>
+                </div>
+
+                <!-- QS. Az-Zariyat: 49 -->
+                <div class="bg-white/90 ornament-frame rounded-3xl p-5 sm:p-6 text-center shadow-sm">
+                    <p dir="rtl" class="font-arabic text-xl sm:text-[26px] text-wood leading-[2.2] mb-3">
+                        وَمِنْ كُلِّ شَيْءٍ خَلَقْنَا زَوْجَيْنِ لَعَلَّكُمْ تَذَكَّرُونَ
+                    </p>
+                    <p class="font-serif italic text-sm text-charcoal/85 leading-relaxed mb-3">
+                        “Dan segala sesuatu Kami ciptakan berpasang-pasangan agar kamu mengingat (kebesaran Allah).”
+                    </p>
+                    <span class="inline-block text-[10px] font-semibold uppercase tracking-widest text-gold bg-creamDark px-3 py-1 rounded-full">QS. Az-Zariyat: 49</span>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="flex items-center justify-center gap-3 px-4 my-8 opacity-60">
+                <span class="h-px flex-1 bg-gold/40"></span>
+                <span class="font-script text-2xl text-gold">Puisi Anak IT</span>
+                <span class="h-px flex-1 bg-gold/40"></span>
+            </div>
+
+            <!-- Puisi-Puisi Romantis Ala Anak IT / Programmer -->
+            <div class="space-y-5 max-w-lg mx-auto">
+                <!-- Puisi 1 -->
+                <div class="bg-white/80 ornament-frame rounded-2xl p-5 text-center shadow-sm">
+                    <p class="text-[10px] font-semibold uppercase tracking-widest text-gold mb-2">I. Query Terindah</p>
+                    <p class="font-serif italic text-sm sm:text-base text-wood leading-relaxed">
+                        “Di antara jutaan baris logika yang pernah kutulis,<br>
+                        kamu adalah satu-satunya fungsi yang tak pernah butuh perbaikan.<br>
+                        Tak ada <code class="font-mono text-xs bg-creamDark px-1.5 py-0.5 rounded text-wood">None</code> saat bersamamu—<br>
+                        hanya <code class="font-mono text-xs bg-sageLight px-1.5 py-0.5 rounded text-sage">Some(true)</code> yang mengalir tenang, selamanya,<br>
+                        dalam satu <code class="font-mono text-xs bg-creamDark px-1.5 py-0.5 rounded text-wood">loop</code> tanpa henti.”
+                    </p>
+                </div>
+
+                <!-- Puisi 2 -->
+                <div class="bg-white/80 ornament-frame rounded-2xl p-5 text-center shadow-sm">
+                    <p class="text-[10px] font-semibold uppercase tracking-widest text-sage mb-2">II. Git Commit Selamanya</p>
+                    <p class="font-serif italic text-sm sm:text-base text-wood leading-relaxed">
+                        “Pertemuan kita ibarat <code class="font-mono text-xs bg-sageLight px-1.5 py-0.5 rounded text-sage">git init</code> yang sederhana,<br>
+                        tumbuh bersama, saling memperbaiki tanpa menyalahkan.<br>
+                        Jika kelak ada <em>merge conflict</em> di perjalanan kita,<br>
+                        biarlah sabar dan doa yang menyelesaikannya—<br>
+                        hingga kita lakukan <em>commit</em> seumur hidup<br>
+                        pada satu <em>branch</em> utama bernama pernikahan.”
+                    </p>
+                </div>
+
+                <!-- Puisi 3 -->
+                <div class="bg-white/80 ornament-frame rounded-2xl p-5 text-center shadow-sm">
+                    <p class="text-[10px] font-semibold uppercase tracking-widest text-gold mb-2">III. Server &amp; Uptime</p>
+                    <p class="font-serif italic text-sm sm:text-base text-wood leading-relaxed">
+                        “Aku ingin menjadi rumah yang selalu <code class="font-mono text-xs bg-creamDark px-1.5 py-0.5 rounded text-wood">200 OK</code> untukmu,<br>
+                        tempat pulang paling aman tanpa pernah <em>timeout</em>.<br>
+                        Dengan <em>uptime</em> doa yang tak pernah padam,<br>
+                        semoga kasih kita tetap terjaga dari dunia hingga ke surga.”
+                    </p>
+                </div>
+
+                <!-- Puisi 4 -->
+                <div class="bg-white/80 ornament-frame rounded-2xl p-5 text-center shadow-sm">
+                    <p class="text-[10px] font-semibold uppercase tracking-widest text-sage mb-2">IV. Harmoni dalam Byte</p>
+                    <p class="font-serif italic text-sm sm:text-base text-wood leading-relaxed">
+                        “Seperti petikan hangat gitar <em>hollow body</em> di malam tenang,<br>
+                        tumpukan buku yang menyimpan sejuta cerita,<br>
+                        dan baris kode yang tersusun rapi penuh makna—<br>
+                        semua bermuara pada satu nama yang kusebut dalam doa:<br>
+                        Risma Yulianthi.”
+                    </p>
+                    <p class="text-[10px] uppercase tracking-widest text-gold font-semibold mt-3">— Untuk Gusti &amp; Risma</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. AMPLOP DIGITAL -->
+        <section id="gift" class="px-5 sm:px-8 py-12 sm:py-14 text-center reveal">
+            <p class="uppercase tracking-[0.2em] text-[10px] sm:text-[11px] text-sage font-medium mb-2">Tanda Kasih</p>
+            <h2 class="font-serif text-3xl text-wood font-semibold mb-3">Amplop Digital</h2>
+            <p class="text-xs sm:text-sm text-charcoal/75 max-w-md mx-auto mb-8">
+                Doa restu Anda merupakan karunia terindah bagi kami. Namun jika Anda ingin memberikan tanda kasih, dapat disalurkan melalui:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Bank Card 1 -->
+                <div class="bg-white rounded-2xl p-5 border border-gold/30 shadow-sm text-left flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-sage">Bank BCA</span>
+                        <p class="font-mono text-base sm:text-lg font-semibold text-wood tracking-wider mt-0.5 truncate" id="rek-1">1234567890</p>
+                        <p class="text-xs text-charcoal/70 truncate">a.n. Gusti Permana Putra</p>
+                    </div>
+                    <button type="button" onclick="copyText('1234567890')" class="shrink-0 bg-creamDark hover:bg-gold hover:text-white text-wood text-xs font-medium px-4 py-2 rounded-full transition-colors cursor-pointer">
+                        Salin
+                    </button>
+                </div>
+
+                <!-- Bank Card 2 -->
+                <div class="bg-white rounded-2xl p-5 border border-gold/30 shadow-sm text-left flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-sage">Bank Mandiri</span>
+                        <p class="font-mono text-base sm:text-lg font-semibold text-wood tracking-wider mt-0.5 truncate" id="rek-2">9876543210</p>
+                        <p class="text-xs text-charcoal/70 truncate">a.n. Risma Yulianthi</p>
+                    </div>
+                    <button type="button" onclick="copyText('9876543210')" class="shrink-0 bg-creamDark hover:bg-gold hover:text-white text-wood text-xs font-medium px-4 py-2 rounded-full transition-colors cursor-pointer">
+                        Salin
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. RSVP & UCAPAN DOA -->
+        <section id="rsvp" class="px-5 sm:px-8 py-12 sm:py-14 bg-sageLight/55 border-t border-sage/20 reveal">
+            <div class="text-center mb-8">
+                <p class="uppercase tracking-[0.2em] text-[10px] sm:text-[11px] text-sage font-medium mb-2">Konfirmasi &amp; Doa</p>
+                <h2 class="font-serif text-3xl text-wood font-semibold">RSVP &amp; Ucapan</h2>
+            </div>
+
+            <form id="rsvp-form" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-gold/25 space-y-4 mb-8 max-w-lg mx-auto">
+                <div>
+                    <label for="rsvp-name" class="block text-xs font-medium text-wood mb-1.5">Nama Lengkap</label>
+                    <input type="text" id="rsvp-name" required placeholder="Masukkan nama Anda" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-gold/30 text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="rsvp-status" class="block text-xs font-medium text-wood mb-1.5">Kehadiran</label>
+                        <select id="rsvp-status" class="w-full px-3 py-2.5 rounded-xl bg-cream border border-gold/30 text-sm focus:outline-none focus:border-gold">
+                            <option value="Hadir">Hadir</option>
+                            <option value="Berhalangan">Berhalangan</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="rsvp-guests" class="block text-xs font-medium text-wood mb-1.5">Jumlah Tamu</label>
+                        <select id="rsvp-guests" class="w-full px-3 py-2.5 rounded-xl bg-cream border border-gold/30 text-sm focus:outline-none focus:border-gold">
+                            <option value="1">1 Orang</option>
+                            <option value="2">2 Orang</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="rsvp-message" class="block text-xs font-medium text-wood mb-1.5">Ucapan &amp; Doa Restu</label>
+                    <textarea id="rsvp-message" rows="3" required placeholder="Tuliskan doa terbaik untuk Gusti & Risma..." class="w-full px-4 py-2.5 rounded-xl bg-cream border border-gold/30 text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 resize-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-wood hover:bg-gold text-cream text-xs font-semibold uppercase tracking-widest py-3.5 rounded-full shadow-md transition-all duration-300 cursor-pointer">
+                    Kirim Konfirmasi &amp; Ucapan
+                </button>
+            </form>
+
+            <!-- Wishes List -->
+            <div class="space-y-3 max-h-80 overflow-y-auto pr-1 max-w-lg mx-auto" id="wishes-list">
+                <!-- Populated by Rust API / JavaScript -->
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="px-5 sm:px-8 py-10 text-center bg-cream border-t border-gold/20">
+            <p class="text-xs text-charcoal/70 mb-2 max-w-md mx-auto">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+            <h2 class="font-script text-4xl text-wood mt-4">Gusti &amp; Risma</h2>
+            <p class="text-[10px] uppercase tracking-widest text-sage mt-2">14 • 08 • 2027</p>
+        </footer>
+
+    </main>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // 1. Read Guest Name from URL Query (?to=Nama+Tamu)
+        (function setGuestName() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const guest = params.get('to');
+                if (guest && guest.trim() !== '') {
+                    const sanitized = guest.replace(/\+/g, ' ').trim();
+                    document.getElementById('guest-name').textContent = sanitized;
+                    document.getElementById('rsvp-name').value = sanitized;
+                }
+            } catch (e) {
+                console.error('Error reading URL parameter:', e);
+            }
+        })();
+
+        // 2. YouTube IFrame API Background Music ("Cheek to Cheek" - Louis Armstrong & Ella Fitzgerald)
+        let ytPlayer = null;
+        let isYtReady = false;
+        let isPlaying = false;
+        let pendingPlay = true;
+
+        (function loadYouTubeAPI() {
+            const tag = document.createElement('script');
+            tag.src = 'https://www.youtube.com/iframe_api';
+            const firstScriptTag = document.getElementsByTagName('script')[0];
+            firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+        })();
+
+        window.onYouTubeIframeAPIReady = function () {
+            try {
+                ytPlayer = new YT.Player('youtube-player', {
+                    height: '1',
+                    width: '1',
+                    videoId: '20iOlPwz0J0',
+                    playerVars: {
+                        autoplay: 1,
+                        controls: 0,
+                        loop: 1,
+                        playlist: '20iOlPwz0J0',
+                        modestbranding: 1,
+                        playsinline: 1,
+                        enablejsapi: 1,
+                        origin: window.location.origin
+                    },
+                    events: {
+                        onReady: function () {
+                            isYtReady = true;
+                            if (pendingPlay) {
+                                playYouTubeMusic();
+                            }
+                        },
+                        onStateChange: function (event) {
+                            const vinyl = document.getElementById('vinyl-icon');
+                            if (event.data === YT.PlayerState.PLAYING) {
+                                isPlaying = true;
+                                pendingPlay = false;
+                                vinyl.classList.remove('paused');
+                            } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+                                isPlaying = false;
+                                vinyl.classList.add('paused');
+                            }
+                        }
+                    }
+                });
+            } catch (e) {
+                console.warn('YouTube Player init failed:', e);
+            }
+        };
+
+        function playYouTubeMusic() {
+            if (ytPlayer && isYtReady && typeof ytPlayer.playVideo === 'function') {
+                ytPlayer.unMute();
+                ytPlayer.setVolume(65);
+                ytPlayer.playVideo();
+                isPlaying = true;
+                pendingPlay = false;
+                document.getElementById('vinyl-icon').classList.remove('paused');
+            } else {
+                pendingPlay = true;
+            }
+        }
+
+        // Autoplay fallback on first user interaction (browser autoplay policy)
+        function unlockAudioOnInteraction() {
+            if (!isPlaying) {
+                playYouTubeMusic();
+            }
+            window.removeEventListener('click', unlockAudioOnInteraction);
+            window.removeEventListener('touchstart', unlockAudioOnInteraction);
+            window.removeEventListener('keydown', unlockAudioOnInteraction);
+        }
+        window.addEventListener('click', unlockAudioOnInteraction, { passive: true });
+        window.addEventListener('touchstart', unlockAudioOnInteraction, { passive: true });
+        window.addEventListener('keydown', unlockAudioOnInteraction, { passive: true });
+
+        function pauseYouTubeMusic() {
+            if (ytPlayer && isYtReady && typeof ytPlayer.pauseVideo === 'function') {
+                ytPlayer.pauseVideo();
+            }
+            isPlaying = false;
+            pendingPlay = false;
+            document.getElementById('vinyl-icon').classList.add('paused');
+        }
+
+        document.getElementById('music-toggle').addEventListener('click', () => {
+            if (isPlaying) {
+                pauseYouTubeMusic();
+            } else {
+                playYouTubeMusic();
+            }
+        });
+
+        // 3. Open Invitation Button
+        document.getElementById('open-invitation-btn').addEventListener('click', () => {
+            const cover = document.getElementById('cover-overlay');
+            const musicBtn = document.getElementById('music-toggle');
+
+            cover.classList.add('opened');
+            document.body.classList.remove('no-scroll');
+            musicBtn.classList.remove('opacity-0', 'pointer-events-none');
+
+            playYouTubeMusic();
+            triggerReveal();
+        });
+
+        // 4. Countdown Timer (Target: 14 Agustus 2027, 09:00 WIB)
+        const targetDate = new Date('August 14, 2027 09:00:00 GMT+0700').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                document.getElementById('countdown').innerHTML =
+                    '<p class="col-span-4 font-serif text-xl text-gold">Hari Bahagia Telah Tiba!</p>';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // 5. Copy to Clipboard with Toast
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+            }, 2500);
+        }
+
+        function copyText(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast('Nomor rekening ' + text + ' disalin!');
+                }).catch(() => fallbackCopy(text));
+            } else {
+                fallbackCopy(text);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Nomor rekening ' + text + ' disalin!');
+            } catch (err) {
+                showToast('Gagal menyalin, silakan salin manual.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // 6. RSVP & Wishes powered by Rust Axum API
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function renderWishesList(wishes) {
+            const list = document.getElementById('wishes-list');
+            list.innerHTML = '';
+
+            wishes.forEach((item) => {
+                const badgeClass = item.status === 'Hadir'
+                    ? 'bg-sage/15 text-sage'
+                    : 'bg-wood/10 text-wood';
+
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl p-4 border border-gold/20 shadow-sm';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <h4 class="font-semibold text-sm text-wood">${escapeHtml(item.name)}</h4>
+                        <span class="text-[10px] font-medium px-2.5 py-0.5 rounded-full ${badgeClass}">${escapeHtml(item.status)}</span>
+                    </div>
+                    <p class="text-xs text-charcoal/80 leading-relaxed">${escapeHtml(item.message)}</p>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        async function fetchWishes() {
+            try {
+                const res = await fetch('/api/wishes');
+                if (res.ok) {
+                    const wishes = await res.json();
+                    renderWishesList(wishes);
+                }
+            } catch (e) {
+                console.warn('Gagal memuat ucapan:', e);
+            }
+        }
+
+        document.getElementById('rsvp-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('rsvp-name').value.trim();
+            const status = document.getElementById('rsvp-status').value;
+            const guests = document.getElementById('rsvp-guests').value;
+            const message = document.getElementById('rsvp-message').value.trim();
+
+            if (!name || !message) return;
+
+            try {
+                const res = await fetch('/api/wishes', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, status, guests, message })
+                });
+                if (res.ok) {
+                    const updatedWishes = await res.json();
+                    renderWishesList(updatedWishes);
+                    document.getElementById('rsvp-message').value = '';
+                    showToast('Terima kasih! Konfirmasi & ucapan terkirim.');
+                } else {
+                    showToast('Gagal mengirim ucapan, coba lagi.');
+                }
+            } catch (err) {
+                showToast('Terjadi kesalahan jaringan.');
+            }
+        });
+
+        fetchWishes();
+
+        // 7. Reveal Animations on Scroll
+        function triggerReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            const windowHeight = window.innerHeight;
+            reveals.forEach((el) => {
+                const top = el.getBoundingClientRect().top;
+                if (top < windowHeight - 60) {
+                    el.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', triggerReveal);
+    </script>
+</body>
+</html>
